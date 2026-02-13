@@ -2,115 +2,170 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Your Name Photography</title>
+<title>My Photography</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #0b0b0b;
-  color: #fff;
+body{
+  margin:0;
+  font-family:system-ui, sans-serif;
+  background:#0e0e0e;
+  color:white;
 }
 
-header {
-  text-align: center;
-  padding: 40px 20px 20px;
+header{
+  text-align:center;
+  padding:50px 20px 20px;
 }
 
-header h1 {
-  font-size: 2.5rem;
-  margin: 0;
+h1{font-size:2.5rem;margin:0}
+p{color:#aaa}
+
+.filters{
+  margin-top:15px;
 }
 
-header p {
-  color: #aaa;
+button{
+  padding:8px 16px;
+  border-radius:30px;
+  border:none;
+  background:#222;
+  color:white;
+  margin:5px;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{background:#444}
+
+.gallery{
+  column-count:4;
+  column-gap:15px;
+  padding:15px;
 }
 
-.gallery {
-  column-count: 4;
-  column-gap: 12px;
-  padding: 12px;
+@media(max-width:1100px){.gallery{column-count:3}}
+@media(max-width:800px){.gallery{column-count:2}}
+@media(max-width:500px){.gallery{column-count:1}}
+
+.photo{
+  position:relative;
+  margin-bottom:15px;
+  overflow:hidden;
+  border-radius:15px;
 }
 
-@media (max-width: 1200px) { .gallery { column-count: 3; } }
-@media (max-width: 800px)  { .gallery { column-count: 2; } }
-@media (max-width: 500px)  { .gallery { column-count: 1; } }
-
-.gallery img {
-  width: 100%;
-  margin-bottom: 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  opacity: 0;
-  animation: fadeIn 0.8s forwards;
+.photo img{
+  width:100%;
+  display:block;
+  transition:.4s;
 }
 
-.gallery img:hover {
-  transform: scale(1.03);
-  opacity: 0.9;
+.photo:hover img{
+  transform:scale(1.05);
+  filter:brightness(70%);
 }
 
-@keyframes fadeIn {
-  to { opacity: 1; }
+.caption{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:10px;
+  background:linear-gradient(transparent,rgba(0,0,0,.8));
+  font-size:.9rem;
 }
 
-/* Lightbox */
-.lightbox {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.9);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
+.lightbox{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
 }
 
-.lightbox img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 12px;
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
 }
 
-.lightbox:target {
-  display: flex;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #666;
-  font-size: 0.9rem;
+footer{
+  text-align:center;
+  padding:30px;
+  color:#666;
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>Your Name</h1>
-  <p>Portrait • Street • Nature</p>
+<h1>My Photography</h1>
+<p>Portrait • Street • Nature</p>
+<div class="filters">
+<button onclick="filterImages('all')">All</button>
+<button onclick="filterImages('portrait')">Portrait</button>
+<button onclick="filterImages('street')">Street</button>
+<button onclick="filterImages('nature')">Nature</button>
+</div>
 </header>
 
-<div class="gallery">
-  <a href="#img1"><img src="photos/1.jpg" loading="lazy"></a>
-  <a href="#img2"><img src="photos/2.jpg" loading="lazy"></a>
-  <a href="#img3"><img src="photos/3.jpg" loading="lazy"></a>
-  <a href="#img4"><img src="photos/4.jpg" loading="lazy"></a>
-  <a href="#img5"><img src="photos/5.jpg" loading="lazy"></a>
+<div class="gallery" id="gallery"></div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightbox-img">
 </div>
 
-<div id="img1" class="lightbox"><a href="#"><img src="photos/1.jpg"></a></div>
-<div id="img2" class="lightbox"><a href="#"><img src="photos/2.jpg"></a></div>
-<div id="img3" class="lightbox"><a href="#"><img src="photos/3.jpg"></a></div>
-<div id="img4" class="lightbox"><a href="#"><img src="photos/4.jpg"></a></div>
-<div id="img5" class="lightbox"><a href="#"><img src="photos/5.jpg"></a></div>
-
 <footer>
-© 2026 Your Name • Instagram: @yourhandle
+© 2026 My Photography
 </footer>
+
+<script>
+let images = [
+{src:"https://picsum.photos/600/800?random=1", cat:"portrait"},
+{src:"https://picsum.photos/600/500?random=2", cat:"street"},
+{src:"https://picsum.photos/600/900?random=3", cat:"nature"},
+{src:"https://picsum.photos/600/700?random=4", cat:"portrait"},
+{src:"https://picsum.photos/600/600?random=5", cat:"street"},
+{src:"https://picsum.photos/600/850?random=6", cat:"nature"},
+{src:"https://picsum.photos/600/650?random=7", cat:"portrait"},
+{src:"https://picsum.photos/600/780?random=8", cat:"street"},
+];
+
+let gallery = document.getElementById("gallery");
+
+function displayImages(list){
+  gallery.innerHTML="";
+  list.forEach(img=>{
+    let div=document.createElement("div");
+    div.className="photo";
+    div.innerHTML=`<img src="${img.src}" onclick="openLightbox('${img.src}')">
+                   <div class="caption">${img.cat}</div>`;
+    gallery.appendChild(div);
+  });
+}
+
+function filterImages(cat){
+  if(cat==="all") displayImages(images);
+  else displayImages(images.filter(i=>i.cat===cat));
+}
+
+function openLightbox(src){
+  document.getElementById("lightbox-img").src=src;
+  document.getElementById("lightbox").style.display="flex";
+}
+
+function closeLightbox(){
+  document.getElementById("lightbox").style.display="none";
+}
+
+displayImages(images);
+</script>
 
 </body>
 </html>
