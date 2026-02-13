@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Name Photography</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0b0b0b;
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+header p {
+  color: #aaa;
+}
+
+.gallery {
+  column-count: 4;
+  column-gap: 12px;
+  padding: 12px;
+}
+
+@media (max-width: 1200px) { .gallery { column-count: 3; } }
+@media (max-width: 800px)  { .gallery { column-count: 2; } }
+@media (max-width: 500px)  { .gallery { column-count: 1; } }
+
+.gallery img {
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+}
+
+.lightbox:target {
+  display: flex;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Your Name</h1>
+  <p>Portrait • Street • Nature</p>
+</header>
+
+<div class="gallery">
+  <a href="#img1"><img src="photos/1.jpg" loading="lazy"></a>
+  <a href="#img2"><img src="photos/2.jpg" loading="lazy"></a>
+  <a href="#img3"><img src="photos/3.jpg" loading="lazy"></a>
+  <a href="#img4"><img src="photos/4.jpg" loading="lazy"></a>
+  <a href="#img5"><img src="photos/5.jpg" loading="lazy"></a>
+</div>
+
+<div id="img1" class="lightbox"><a href="#"><img src="photos/1.jpg"></a></div>
+<div id="img2" class="lightbox"><a href="#"><img src="photos/2.jpg"></a></div>
+<div id="img3" class="lightbox"><a href="#"><img src="photos/3.jpg"></a></div>
+<div id="img4" class="lightbox"><a href="#"><img src="photos/4.jpg"></a></div>
+<div id="img5" class="lightbox"><a href="#"><img src="photos/5.jpg"></a></div>
+
+<footer>
+© 2026 Your Name • Instagram: @yourhandle
+</footer>
+
+</body>
+</html>
